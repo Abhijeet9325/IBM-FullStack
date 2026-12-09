@@ -26,9 +26,115 @@ const COURSE_PDF_MAP = {
   'Application Development using Microservices and Serverless': '/Coursera SRUU9EMQQUKH.pdf.pdf'
 };
 
+const DEFAULT_LEARNING_DATA = {
+  user: {
+    name: 'Abhijit',
+    fullName: 'ABHIJIT VILAS WANKHADE',
+    organization: 'Vishwakarma Institute of Technology',
+    initials: 'A'
+  },
+  inProgress: [],
+  saved: [],
+  completed: [
+    {
+      id: 'ibm-fullstack',
+      title: 'IBM Full Stack Software Developer',
+      badge: 'Credit',
+      provider: 'IBM',
+      offeredBy: 'Vishwakarma Institute of Technology',
+      logoType: 'ibm',
+      totalCourses: 15,
+      courses: [
+        'Introduction to Software Engineering',
+        'Introduction to Cloud Computing',
+        'Introduction to HTML, CSS, & JavaScript',
+        'Getting Started with Git and GitHub',
+        'Developing Front-End Apps with React',
+        'Developing Back-End Apps with Node.js and Express',
+        'Python for Data Science & AI: Hands-On Development',
+        'Build & Deploy AI Applications with Python & Flask',
+        'Django Application Development with SQL and Databases',
+        'Introduction to Containers w/ Docker, Kubernetes & OpenShift',
+        'Application Development using Microservices and Serverless',
+        'Full Stack Application Development Capstone Project',
+        'Full Stack Software Developer Assessment',
+        'Generative AI: Elevate your Software Development Career',
+        'Software Developer Career Guide and Interview Preparation'
+      ].map((title, idx) => ({
+        id: `ibm-c-${idx + 1}`,
+        number: idx + 1,
+        title,
+        status: 'Complete'
+      }))
+    },
+    {
+      id: 'iese-management',
+      title: 'Foundations of Management',
+      badge: 'Credit',
+      provider: 'IESE Business School',
+      offeredBy: 'Vishwakarma Institute of Technology',
+      logoType: 'iese',
+      totalCourses: 5,
+      courses: [
+        'Accounting: Principles of Financial Accounting',
+        'Finance for Managers',
+        'Marketing: Customer Needs and Wants',
+        'Organizational Behavior: How to Manage People',
+        'Analysis of Business Problems'
+      ].map((title, idx) => ({
+        id: `iese-c-${idx + 1}`,
+        number: idx + 1,
+        title,
+        status: 'Complete'
+      }))
+    }
+  ],
+  certificates: [
+    {
+      id: 'cert-ibm-fullstack',
+      category: 'Professional Certificate',
+      title: 'IBM Full Stack Software Developer',
+      issuer: 'IBM',
+      completedDate: 'October 2026',
+      exactDate: 'Oct 29, 2026',
+      courseCount: '15 Courses',
+      pdfUrl: '/ibm-full-stack-software-developers.pdf',
+      thumbnailUrl: '/ibm-full-stack-thumbnail.jpg',
+      verifyUrl: 'https://coursera.org/verify/professional-cert/IBM-FULLSTACK-2026',
+      description:
+        'The earner of this Professional Certificate has completed 15 courses on various Application Development and Cloud technologies and is now equipped with the skills and know how to undertake challenges of Developing Cloud Native Applications.',
+      signatory: 'Antonio Cangiano',
+      signatoryRole: 'Director, IBM Skills Network'
+    },
+    {
+      id: 'cert-iese-management',
+      category: 'Specialization',
+      title: 'Foundations of Management Specialization',
+      issuer: 'IESE Business School',
+      completedDate: 'December 2026',
+      exactDate: 'Dec 4, 2026',
+      courseCount: '5 Courses',
+      pdfUrl: '/management main certificate.pdf',
+      verifyUrl: 'https://coursera.org/verify/specialization/IESE-MGMT-2026',
+      description:
+        "The Foundations of Management specialization's goal is to open a window to the world for management for people with either very basic or no prior business knowledge.",
+      signatory: 'Jordi Canals',
+      signatoryRole: 'Professor of Strategic Management, IESE Business School'
+    }
+  ],
+  stats: {
+    month: 'December 2026',
+    activeDay: 9,
+    completedGoalDay: 4,
+    dailyGoalsCompleted: 1,
+    itemsCompleted: 7,
+    minutesLearned: 50
+  }
+};
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('completed');
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(DEFAULT_LEARNING_DATA);
   const [selectedCert, setSelectedCert] = useState(null);
   const [toast, setToast] = useState(null);
 
@@ -57,7 +163,7 @@ export default function App() {
         setData(json);
       })
       .catch(() => {
-        console.warn('Start backend server on port 5000 for live API data.');
+        setData((prev) => prev || DEFAULT_LEARNING_DATA);
       });
   }, []);
 
@@ -594,12 +700,14 @@ export default function App() {
                             className="w-full h-full object-cover bg-white"
                           />
                         ) : cert.pdfUrl ? (
-                          <iframe
-                            src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                            title={`${cert.title} thumbnail`}
-                            className="w-full h-full border-0 pointer-events-none bg-white"
-                            scrolling="no"
-                          />
+                          <div className="w-full h-full overflow-hidden relative bg-white">
+                            <iframe
+                              src={`${cert.pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+                              title={`${cert.title} thumbnail`}
+                              className="w-[334%] h-[334%] scale-[0.3] origin-top-left border-0 pointer-events-none bg-white"
+                              scrolling="no"
+                            />
+                          </div>
                         ) : (
                           <>
                             <div className="w-12 bg-[#334155] text-white flex flex-col items-center justify-between py-3 px-1">
